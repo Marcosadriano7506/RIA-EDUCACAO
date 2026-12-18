@@ -1,0 +1,47 @@
+{
+  "author": {
+    "name": "Marcos Adriano"
+  },
+  "description": "Assistente pedagógica com currículo municipal, Computação, avaliação formativa e educação inclusiva.",
+  "extensions": {
+    "com.openai": {
+      "publication": {
+        "release_notes": "Edição pública multiplataforma: núcleo pedagógico, corpus curricular, sínteses técnicas e fontes oficiais. Sem serviços externos."
+      }
+    }
+  },
+  "interface": {
+    "brandColor": "#164A66",
+    "capabilities": [],
+    "category": "Productivity",
+    "composerIcon": "./assets/icon.svg",
+    "defaultPrompt": [
+      "Crie um plano de aula alinhado ao RCM municipal.",
+      "Monte uma atividade inclusiva com alternativa sem internet.",
+      "Planeje uma sequência de Computação para o 6º ano."
+    ],
+    "developerName": "Marcos Adriano",
+    "displayName": "RIA Educação",
+    "logo": "./assets/icon.svg",
+    "longDescription": "A RIA Educação auxilia professores e coordenadores na elaboração de planos de aula, sequências didáticas, atividades, avaliação formativa, recomposição de aprendizagens, Computação e educação especial inclusiva. Consulta materiais curriculares de Riacho de Santana–BA e referências nacionais complementares quando pertinentes. O alinhamento curricular depende da recuperação verificável das fontes. As propostas são revisadas por profissionais; a RIA não atribui notas, diagnósticos ou decisões institucionais. Use somente exemplos anonimizados. Não exige serviços externos ou conta adicional.",
+    "shortDescription": "Apoio pedagógico docente"
+  },
+  "keywords": [
+    "educação",
+    "professores",
+    "planejamento",
+    "BNCC",
+    "RCM",
+    "Computação",
+    "inclusão",
+    "AEE",
+    "PEI",
+    "PAEE",
+    "avaliação formativa"
+  ],
+  "name": "ria-educacao",
+  "skills": "./skills",
+  "version": "1.0.0",
+  "repository": "https://github.com/Marcosadriano7506/RIA-EDUCACAO",
+  "homepage": "https://github.com/Marcosadriano7506/RIA-EDUCACAO"
+}

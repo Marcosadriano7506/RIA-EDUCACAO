@@ -1,0 +1,16 @@
+{
+  "name": "ria-educacao-marketplace",
+  "owner": {
+    "name": "Marcos Adriano"
+  },
+  "plugins": [
+    {
+      "name": "ria-educacao",
+      "source": {
+        "source": "github",
+        "repo": "Marcosadriano7506/RIA-EDUCACAO"
+      },
+      "description": "Assistente pedagógica RIA Educação."
+    }
+  ]
+}

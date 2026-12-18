@@ -1,0 +1,20 @@
+{
+  "name": "ria-educacao-marketplace",
+  "interface": {
+    "displayName": "RIA Educação"
+  },
+  "plugins": [
+    {
+      "name": "ria-educacao",
+      "source": {
+        "path": "./",
+        "source": "local"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
