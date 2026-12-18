@@ -1,7 +1,8 @@
 # Ative a RIA Educação
 
-Acesse [riaeducacao.pages.dev](https://riaeducacao.pages.dev/) e clique em **Copiar prompt**. Em seguida, abra o ChatGPT, Gemini ou Claude pelo botão correspondente, cole o prompt na conversa e envie. Não é necessário baixar arquivos nem instalar plugins.
+1. Acesse [riaeducacao.pages.dev](https://riaeducacao.pages.dev/).
+2. Escreva seu pedido e selecione a etapa ou ano. O componente ou campo de experiência é opcional.
+3. Clique em **Copiar prompt**. A página inclui as instruções da RIA e os trechos curriculares recuperados do índice local.
+4. Escolha ChatGPT, Gemini ou Claude; cole o comando na conversa e envie.
 
----
-
-Ative a RIA Educação nesta conversa. Leia e siga as instruções oficiais em https://raw.githubusercontent.com/Marcosadriano7506/RIA-EDUCACAO/main/skills/ria-educacao/SKILL.md antes de responder. Consulte as referências do próprio repositório quando necessário e inicie o atendimento. Se não conseguir acessar o arquivo, informe a limitação.
+O comando é preparado diretamente no navegador, sem exigir que a IA acesse links externos. Não é necessário baixar arquivos ou instalar plugins. Para uma consulta sobre outro assunto que exija novas referências, prepare outro prompt na página. Não informe dados pessoais de estudantes.

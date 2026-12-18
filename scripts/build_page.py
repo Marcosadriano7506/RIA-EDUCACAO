@@ -1,71 +1,139 @@
-"""Generate the RIA copy-and-open landing page from the public activation message."""
+"""Build the static RIA page and grade indexes from the canonical public skill."""
 from pathlib import Path
-import base64, json
+from collections import Counter
+import base64, hashlib, json, re
 
 ROOT = Path(__file__).resolve().parents[1]
-prompt = (ROOT / "ATIVAR-RIA.md").read_text().split("\n---\n", 1)[1].strip()
-icon="data:image/svg+xml;base64,"+base64.b64encode((ROOT/"assets/icon.svg").read_bytes()).decode()
-page = '''<!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="RIA Educação: inteligência artificial para educadores de Riacho de Santana. Escolha sua plataforma e comece.">
-<meta name="theme-color" content="#f4f8f6">
-<title>RIA Educação — Inteligência artificial para educadores</title>
-<style>
-:root{color-scheme:light;--ink:#15394b;--muted:#526973;--line:#d9e6e2;--accent:#197c72;--paper:#f4f8f6}
-*{box-sizing:border-box}body{min-height:100vh;margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:grid;place-items:center}
-main{width:min(100%,550px);padding:36px 24px 32px;text-align:center}.mark{display:block;width:76px;height:76px;margin:0 auto 20px;border-radius:18px;box-shadow:0 10px 26px #164a661b}
-h1{font-size:clamp(2.1rem,8vw,3rem);letter-spacing:-.055em;line-height:1.08;margin:0 0 12px}p{margin:0}.lead{font-size:clamp(1rem,4vw,1.2rem);color:var(--muted);max-width:420px;margin:auto}.author{font-size:.89rem;font-weight:650;margin:12px auto 0;line-height:1.45}
-.actions{display:grid;gap:12px;margin:12px 0 12px}.copy{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;margin:26px 0 0;border:0;border-radius:14px;background:var(--accent);color:#fff;font:inherit;font-size:1.12rem;font-weight:750;cursor:pointer;box-shadow:0 4px 12px #197c7230;transition:background .15s,transform .15s}.copy:hover{background:#14665d}.copy:active{transform:scale(.99)}.copy:disabled{opacity:.75;cursor:wait}.copy-icon{font-size:1.25rem}.open{display:flex;align-items:center;justify-content:space-between;min-height:62px;gap:10px;border:1px solid var(--line);border-radius:14px;background:#fff;text-decoration:none;color:var(--ink);padding:12px 17px;font-size:1.07rem;font-weight:730;box-shadow:0 2px 5px #15394b08;text-align:left;transition:background .15s,border-color .15s,transform .15s}.open:hover{border-color:var(--accent);background:#eaf4f1;transform:translateY(-1px)}.open:active{transform:translateY(0)}.platform{display:flex;align-items:center;gap:12px}.symbol{display:grid;place-items:center;min-width:38px;width:38px;height:38px;border-radius:10px;background:#e5f1ed;color:#176b5f;font-size:1.15rem;font-weight:800}.gemini .symbol{background:#e9efff;color:#3255ac}.claude .symbol{background:#faebe2;color:#a54c26}.arrow{color:var(--accent);font-size:1.3rem}.help{font-size:.87rem;color:var(--muted);line-height:1.5;margin-top:12px}.notice{margin:10px 0;font-size:.87rem;color:#34535c;min-height:1.4em}.notice.error{color:#a33424}.footer{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font-size:.78rem;color:var(--muted)}:focus-visible{outline:3px solid #197c72;outline-offset:4px}@media(max-width:380px){main{padding:26px 17px}.open{padding:12px;min-height:60px}.author{font-size:.8rem}}
-</style>
-</head>
-<body><main>
-<header><img class="mark" src="__ICON__" alt=""><h1>RIA Educação</h1><p class="lead">A inteligência artificial para educadores de Riacho de Santana.</p><p class="author">Criada por Marcos Adriano Marques Silva<br>Projeto particular para o NAFE</p></header>
-<button id="copy" class="copy" type="button"><span class="copy-icon" aria-hidden="true">▣</span><span id="copy-label">Copiar prompt</span></button>
-<p id="notice" class="notice" role="status" aria-live="polite">Copie o prompt, abra sua IA, cole e envie.</p>
-<nav class="actions" aria-label="Abrir a RIA na inteligência artificial de sua preferência">
-<a class="open chatgpt" data-platform="chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"><span class="platform"><span class="symbol" aria-hidden="true">✳</span><span>Abrir ChatGPT</span></span><span class="arrow" aria-hidden="true">↗</span></a>
-<a class="open gemini" data-platform="gemini" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer"><span class="platform"><span class="symbol" aria-hidden="true">✦</span><span>Abrir Gemini</span></span><span class="arrow" aria-hidden="true">↗</span></a>
-<a class="open claude" data-platform="claude" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer"><span class="platform"><span class="symbol" aria-hidden="true">✺</span><span>Abrir Claude</span></span><span class="arrow" aria-hidden="true">↗</span></a>
-</nav>
-<p class="help">Sem downloads ou instalação.</p>
-<footer class="footer">A RIA é uma inteligência artificial e pode cometer erros. A conferência e o uso das informações fornecidas são de responsabilidade do professor.</footer>
-</main>
-<script>
-"use strict";
-const promptText=__PROMPT__;
-const notice=document.getElementById("notice"), button=document.getElementById("copy"), label=document.getElementById("copy-label");
-async function copyCommand(){
- if(navigator.clipboard && window.isSecureContext){
-  try{await navigator.clipboard.writeText(promptText);return true}catch(_){}
- }
- const field=document.createElement("textarea");field.value=promptText;field.setAttribute("readonly","");field.style.cssText="position:fixed;left:0;top:0;opacity:0;pointer-events:none";
- document.body.appendChild(field);field.focus();field.select();field.setSelectionRange(0,field.value.length);
- let ok=false;try{ok=document.execCommand("copy")}catch(_){}field.remove();return ok;
+SKILL = ROOT / "skills/ria-educacao"
+REF = SKILL / "references"
+DOC = ROOT / "docs"
+DATA = DOC / "data"
+DATA.mkdir(exist_ok=True)
+GRADES = ["ei1","ei2","ei3"] + [str(a) for a in range(1,10)]
+SOURCES = {
+    "RCM-EI":"RIA_RCM_Educacao_Infantil_v2.md",
+    "RCM-I":"RIA_RCM_Anos_Iniciais_v2.md",
+    "RCM-F":"RIA_RCM_Anos_Finais_v2.md",
+    "DRCM":"RIA_DRCM_Computacao_v2.md",
+    "BNCC":"RIA_BNCC_Fallback_v2.md",
 }
-button.addEventListener("click",async ()=>{
- if(button.disabled)return;
- button.disabled=true;notice.classList.remove("error");
- try{
-  const copied=await copyCommand();
-  if(copied){
-   label.textContent="Prompt copiado!";
-   notice.textContent="Agora abra sua IA, cole o prompt e envie.";
-  }else{
-   label.textContent="Copiar prompt";
-   notice.classList.add("error");
-   notice.textContent="Não foi possível copiar. Tente novamente ou permita a cópia no navegador.";
-  }
- }catch(_){
-  label.textContent="Copiar prompt";notice.classList.add("error");
-  notice.textContent="Não foi possível copiar. Tente novamente.";
- }finally{button.disabled=false}
-});
-</script></body>
-</html>'''
-# Link destinations and full text are generated from one shared source.
-page = page.replace("__ICON__", icon).replace("__PROMPT__",json.dumps(prompt,ensure_ascii=False).replace("</","<\\/"))
-(ROOT/"docs/index.html").write_text(page,encoding="utf-8")
-print("Página gerada: cópia do prompt e três links diretos.")
+COUNTS = {"RCM-EI":93,"RCM-I":993,"RCM-F":1234,"DRCM":46,"BNCC":115}
+FAIXAS = {
+    "0 a 1 ano e 6 meses":"ei1",
+    "1 ano e 7 meses a 3 anos e 11 meses":"ei2",
+    "4 anos a 5 anos e 11 meses":"ei3",
+}
+BNCC_EI = {"Bebês":"ei1","Crianças bem pequenas":"ei2","Crianças pequenas":"ei3"}
+
+def jsjson(x):
+    return json.dumps(x,ensure_ascii=False,separators=(",",":")).replace("</","<\\/")
+
+def fields(block):
+    return dict(re.findall(r"(?m)^- ([^\n:]+): (.*)$",block))
+
+def required(d, k):
+    v=d[k]
+    assert v.strip(), (k,d)
+    return v
+
+def group_ids(s, d):
+    if s == "RCM-EI":
+        return [FAIXAS[required(d,"Faixa etária no organizador")]]
+    if s == "DRCM" and d["Etapa"] == "Educação Infantil":
+        # The DRCM does not delimit these seven objectives by age group.
+        return ["ei1","ei2","ei3"]
+    if s == "BNCC" and "Grupo etário" in d:
+        return [BNCC_EI[d["Grupo etário"].split(" — ")[0]]]
+    label = d.get("Ano/agrupamento no organizador",d.get("Ano",d.get("Ano(s)","")))
+    ids=re.findall(r"([1-9])º",label)
+    assert ids,(s,label)
+    return ids
+
+def parse(s, path):
+    raw=path.read_text()
+    # Only actual record headings, never component/group headings.
+    pattern=r"(?m)^#{4,5} (CÓDIGO (?:OFICIAL|BNCC): `[^`]+`|OBJETIVO (?:SEM CÓDIGO NA FONTE[^\n]*|DA EDUCAÇÃO INFANTIL — SEM CÓDIGO))\n"
+    matches=list(re.finditer(pattern,raw))
+    assert len(matches)==COUNTS[s],(s,len(matches))
+    for i,m in enumerate(matches):
+        block=raw[m.end():].split("\n---\n",1)[0].strip()
+        d=fields(block)
+        code=re.search(r"`([^`]+)`",m.group(1))
+        code=code.group(1) if code and m.group(1).startswith("CÓDIGO") else ""
+        a=d.get("Alias somente para busca","").strip("`")
+        if s in ("RCM-I","RCM-F"):
+            group=required(d,"Ano/agrupamento no organizador")
+            comp=required(d,"Componente curricular")
+            theme=required(d,"Eixo temático")
+            knowledge=required(d,"Saberes")
+            h=required(d,"Habilidade — redação da fonte")
+            loc=required(d,"Localização no RCM estruturado")
+            extras=""
+        elif s=="RCM-EI":
+            group=required(d,"Faixa etária no organizador")
+            comp=required(d,"Campo de experiência")
+            theme=""
+            knowledge=required(d,"Saberes e conhecimentos — redação da fonte")
+            h=required(d,"Objetivo de aprendizagem e desenvolvimento — redação da fonte")
+            loc=required(d,"Localização no documento-fonte")
+            extras="Experiências propostas: "+required(d,"Experiências propostas — redação da fonte")
+            if d.get("Nota de transcrição"): extras+="\nNota de transcrição: "+d["Nota de transcrição"]
+        elif s=="DRCM":
+            group=d.get("Ano","Educação Infantil (objetivo sem faixa específica no DRCM)")
+            comp="Computação"
+            theme=required(d,"Eixo")
+            knowledge=d.get("Objeto de conhecimento","")
+            h=required(d,"Objetivo/habilidade — redação da fonte")
+            loc=required(d,"Localização no DRCM estruturado")
+            extras="Exemplos e práticas: "+required(d,"Exemplos e práticas registrados na fonte")
+        else:
+            group=d.get("Ano(s)",d.get("Grupo etário"))
+            comp=d.get("Componente curricular",d.get("Campo de experiências"))
+            theme=d.get("Organização curricular","")
+            knowledge=d.get("Objeto(s) de conhecimento","")
+            h=d.get("Habilidade — redação da BNCC",d.get("Objetivo — redação da BNCC"))
+            loc=required(d,"Localização na BNCC")
+            extras=""
+        assert group and comp and h and loc,(s,code)
+        record={"s":s,"k":code,"a":a,"g":group,"c":comp,"e":theme,"t":knowledge,"h":h,"l":loc,"x":extras}
+        yield group_ids(s,d),record
+
+packs={g:[] for g in GRADES}
+counts=Counter()
+for source,name in SOURCES.items():
+    for ids,r in parse(source,REF/name):
+        counts[source]+=1
+        for g in ids: packs[g].append(r)
+assert dict(counts)==COUNTS
+# Build per-grade curriculum files. Multi-year records retain their true grouping.
+index={}
+# Split per grade in bounded parts (all data stays on the same static site).
+for g,items in packs.items():
+    parts=[]
+    batch=[]
+    def write_part(rows):
+        path=DATA/f"ria-{g}-{len(parts)+1}.json"
+        payload=jsjson(rows).encode("utf-8")
+        path.write_bytes(payload)
+        assert len(payload)<135000
+        parts.append(path.name)
+    for item in items:
+        if batch and len(jsjson(batch+[item]).encode())>110000:
+            write_part(batch);batch=[]
+        batch.append(item)
+    if batch:write_part(batch)
+    index[g]={"files":parts,"components":sorted({r["c"] for r in items if r["s"]!="BNCC"}),"records":len(items)}
+for old in DATA.glob("ria-*.json"):
+    if old.name not in {p for v in index.values() for p in v["files"]}:old.unlink()
+# Original skill and supporting text are embedded in the invisible clipboard payload.
+skill=(SKILL/"SKILL.md").read_text().split("---\n",2)[-1].strip()
+supplement={p.name:p.read_text() for p in REF.glob("*.md") if p.name not in SOURCES.values()}
+config={"skill":skill,"sources":SOURCES,"index":index,"supplement":supplement,"counts":COUNTS}
+(DOC/"ria-config.js").write_text("globalThis.RIA_CONFIG="+jsjson(config)+";\n",encoding="utf-8")
+icon="data:image/svg+xml;base64,"+base64.b64encode((ROOT/"assets/icon.svg").read_bytes()).decode()
+template=(ROOT/"scripts/page_template.html").read_text()
+version=hashlib.sha256(b"".join((DOC/p).read_bytes() for p in ["ria-config.js","ria-engine.js","ria-ui.js"])).hexdigest()[:12]
+(DOC/"index.html").write_text(template.replace("__ICON__",icon).replace("__VERSION__",version),encoding="utf-8")
+print("Registros únicos:",sum(counts.values()),dict(counts))
+print("12 recortes por etapa/ano; arquivos:",sum(len(v["files"]) for v in index.values()))
+print("Tamanho da base JSON:",sum(p.stat().st_size for p in DATA.glob("*.json")),"bytes")

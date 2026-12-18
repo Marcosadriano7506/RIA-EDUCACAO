@@ -10,15 +10,15 @@ A RIA Educação é a inteligência artificial para educadores de Riacho de Sant
 
 ## Comece aqui
 
-1. Abra a página oficial e clique em **Copiar prompt**.
-2. Clique no botão da inteligência artificial de sua preferência: **ChatGPT, Gemini ou Claude**.
-3. Cole o prompt na conversa e envie.
+1. Abra a página oficial e descreva o pedido pedagógico.
+2. Selecione a etapa ou ano escolar e, se quiser, o componente ou campo de experiência. Clique em **Copiar prompt**.
+3. Clique em **Abrir ChatGPT**, **Abrir Gemini** ou **Abrir Claude**, cole o prompt e envie.
 
-O mesmo procedimento funciona nas três plataformas. Não é necessário baixar arquivos da RIA, anexar documentos nem instalar plugins.
+A página prepara um comando autocontido: inclui as instruções oficiais da RIA, o pedido do professor e até 12 trechos de referência recuperados da base curricular. O índice por etapa e ano é gerado a partir das fontes deste repositório e publicado junto à página na Cloudflare. A consulta ao recorte público ocorre no navegador, sem API, login adicional, anexos ou instalações. A IA não precisa acessar o GitHub para interpretar o comando.
 
-O prompt de ativação contém apenas a solicitação de leitura do arquivo oficial; a identidade, a apresentação e as regras pedagógicas estão centralizadas no [SKILL.md](skills/ria-educacao/SKILL.md) no GitHub. A ativação ocorre nesta conversa; não é uma instalação permanente. A IA consulta o repositório público quando consegue acessá-lo. Se não puder ler a base curricular, deve informar a limitação e oferecer apoio sem códigos, sem pedir downloads.
+A busca local é lexical, com expansão de termos e filtros. Os trechos são candidatos, não confirmação automática de alinhamento. Se não forem suficientes, não invente códigos. A BNCC é somente complemento. A ativação ocorre nesta conversa, não é instalação permanente; para novo assunto que exija outras habilidades, volte à página e prepare outro pedido.
 
-[Mensagem de ativação](ATIVAR-RIA.md)
+[Como ativar a RIA](ATIVAR-RIA.md)
 
 ## O que a RIA faz
 

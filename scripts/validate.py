@@ -39,22 +39,30 @@ parser = AccessParser()
 parser.feed(page)
 assert set(parser.links) == {"chatgpt", "gemini", "claude"}
 assert not parser.downloads
-activation = (root / "ATIVAR-RIA.md").read_text().split("\n---\n", 1)[1].strip()
-assert identity not in activation
-assert "Marcos Adriano Marques Silva" not in activation
-assert "https://raw.githubusercontent.com/Marcosadriano7506/RIA-EDUCACAO/main/skills/ria-educacao/SKILL.md" in activation
-assert len(activation) < 400
 assert parser.links == {
     "chatgpt": "https://chatgpt.com/",
     "gemini": "https://gemini.google.com/app",
     "claude": "https://claude.ai/new",
 }
 assert parser.copy_buttons == 1
-assert parser.textareas == 0
+assert parser.textareas == 1
+assert 'id="request"' in page and 'id="grade"' in page and 'id="component"' in page
 assert "Copiar prompt" in page
 assert "window.location.assign" not in page
-assert "navigator.clipboard.writeText(promptText)" in page
-assert json.loads(re.search(r"const promptText=(.*?);\n", page).group(1)) == activation
+assert "navigator.clipboard.writeText(text)" in (root/"docs/ria-ui.js").read_text()
+config=json.loads((root/"docs/ria-config.js").read_text().removeprefix("globalThis.RIA_CONFIG=").rstrip().removesuffix(";"))
+assert identity in config["skill"]
+assert config["counts"] == {"RCM-EI":93,"RCM-I":993,"RCM-F":1234,"DRCM":46,"BNCC":115}
+assert len(config["index"])==12
+unique=set()
+for g, pack in config["index"].items():
+    rows=[r for f in pack["files"] for r in json.loads((root/"docs/data"/f).read_text())]
+    assert len(rows)==pack["records"]
+    for r in rows:
+        assert r["h"] and r["l"] and r["g"] and r["c"]
+        assert r["h"] in (refs/config["sources"][r["s"]]).read_text(),r
+        unique.add((r["s"],r["k"],r["g"],r["c"],r["h"],r["l"]))
+assert len(unique) == sum(config["counts"].values()),len(unique)
 for name in set(re.findall(r"RIA_[A-Za-z0-9_]+\.md", instruction)):
     assert (refs / name).is_file(), name
 assert len(list(refs.glob("*.md"))) == 11
@@ -78,4 +86,4 @@ for name, prefix in [("RIA-Gemini.zip", ""), ("RIA-Claude.zip", "ria-educacao/")
             assert len(z.namelist()) <= 100 and target.stat().st_size < 100 * 1024**2
     expected = dict(line.split("  ") for line in (root / "dist/SHA256SUMS.txt").read_text().splitlines())
     assert expected[hashlib.sha256(target.read_bytes()).hexdigest()] == name
-print("OK: 6 manifestos JSON, 11 referências, 3 pacotes/CRC/SHA256, registros curriculares, privacidade e cópia do prompt e três links diretos sem downloads.")
+print("OK: 6 manifestos JSON, 11 referências, 3 pacotes/CRC/SHA256, 2.481 registros curriculares íntegros, cópia do prompt e três links diretos sem downloads.")
