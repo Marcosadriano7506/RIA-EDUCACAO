@@ -154,6 +154,95 @@ dialog button{padding:10px 22px;min-height:44px;background:var(--blue);border-ra
 .field{justify-content:flex-start}
 .field select{margin-top:0}
 
+
+/* Desktop: fit the planning sheet into ordinary laptop and monitor viewports.
+   Keep the mobile rules and readable text intact; never hide document overflow. */
+@media (min-width:1021px), (min-width:721px) and (hover:hover) and (pointer:fine) {
+  main{padding-bottom:20px}
+  .art{height:calc(100% + 145px);object-fit:cover;top:-145px}
+  @media (max-height:900px) {
+    header{min-height:68px}
+    main{width:min(92%,820px);padding-bottom:17px}
+    .intro{margin:0 auto 21px}
+    .sheet{padding:23px 36px 18px}
+    .tape{height:23px;top:-13px}
+    textarea{height:82px;min-height:82px;margin-top:10px}
+    .selects{margin-top:12px}
+    .field{gap:5px}
+    select{min-height:44px;padding-block:9px}
+    .privacy{margin:11px 0}
+    .cta{min-height:48px;padding-block:8px}
+    .hint{margin-top:7px}
+    .providers{margin-top:11px;padding-top:11px}
+    .links{margin:8px 0}
+    .links a{min-height:46px}
+    footer{padding-block:11px;gap:20px}
+    .logos{width:195px}
+  }
+  @media (max-height:760px) {
+    header{min-height:56px}
+    .mark{width:176px}
+    .help{min-height:40px;padding-block:6px}
+    main{padding-bottom:13px}
+    .intro{margin-bottom:14px}
+    h1{font-size:clamp(2.5rem,4.25vw,3rem)}
+    .desc{margin-top:4px}
+    .author{margin-top:2px}
+    .sheet{padding:17px 32px 14px}
+    .tape{height:18px;top:-10px;width:85px}
+    textarea{height:68px;min-height:68px;margin-top:7px;padding-block:9px}
+    .selects{margin-top:9px}
+    .field{gap:4px}
+    select{min-height:40px;padding-block:7px}
+    .privacy{margin:7px 0}
+    .cta{min-height:44px;padding-block:7px}
+    .hint{margin-top:5px}
+    .providers{margin-top:8px;padding-top:8px}
+    .links{margin:6px 0}
+    .links a{min-height:43px}
+    footer{padding-block:7px;gap:16px}
+    .logos{width:174px}
+  }
+  @media (max-height:670px) {
+    header{min-height:47px}
+    .mark{width:160px}
+    .help{min-height:36px}
+    main{padding-bottom:11px}
+    .intro{margin-bottom:11px}
+    h1{font-size:2.7rem}
+    .desc{margin-top:2px}
+    .author{margin-top:0}
+    .sheet{padding:13px 32px 10px}
+    textarea{height:58px;min-height:58px;padding-block:7px;margin-top:5px}
+    .selects{margin-top:6px}
+    .field{gap:3px}
+    select{min-height:38px;padding-block:6px}
+    .privacy{margin:5px 0}
+    .hint{margin-top:4px}
+    .providers{margin-top:6px;padding-top:6px}
+    .links{margin:5px 0}
+    .links a{min-height:40px}
+    footer{padding-block:5px}
+    .logos{width:151px}
+    .art{height:calc(100% + 100px);top:-100px}
+  }
+  /* At narrower desktop windows, keep the institutional footer on one row. */
+  @media (max-width:1020px) {
+    footer{flex-direction:row;text-align:left;gap:12px}
+    .logos{order:0;flex-shrink:0;width:140px}
+  }
+  /* A very short window uses the available horizontal space rather than
+     reducing legibility or cutting off the form. */
+  @media (max-height:580px) and (min-width:1021px) {
+    main{width:min(91%,1120px);display:grid;grid-template-columns:minmax(240px,0.85fr) minmax(520px,1.4fr);gap:35px;align-items:center}
+    .intro{margin:0;padding:0;text-align:left}
+    .intro::before,.intro::after{display:none}
+    .desc,.author{text-wrap:initial}
+    .sheet{padding-inline:24px}
+    .art{display:none}
+  }
+}
+
 </style>
 </head>
 <body>
