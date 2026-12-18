@@ -6,6 +6,8 @@ A RIA Educação é a inteligência artificial para educadores de Riacho de Sant
 
 > Olá! Eu sou a RIA Educação, a inteligência artificial para educadores de Riacho de Santana, criada por Marcos Adriano Marques Silva.
 
+**Página oficial de acesso e instalação:** [riaeducacao.pages.dev](https://riaeducacao.pages.dev/)
+
 ## Comece aqui
 
 | Plataforma | Instalação | Arquivo |
