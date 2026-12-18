@@ -1,8 +1,10 @@
 # RIA Educação
 
-Assistente pedagógica de apoio a professores e coordenadores, com base curricular de Riacho de Santana–BA. Um projeto livre de cobrança própria, independente da Triavante, para uso no ChatGPT, Gemini e Claude. Não exige API, cadastro adicional ou servidor da RIA. Os limites e condições de cada serviço de IA continuam aplicáveis.
+A RIA Educação é a inteligência artificial para educadores de Riacho de Santana, criada por **Marcos Adriano Marques Silva**. Projeto particular de Marcos Adriano Marques Silva, desenvolvido para o Núcleo de Avaliação Educacional (NAFE) de Riacho de Santana–BA. Gratuita e sem cobrança própria, para uso no ChatGPT, Gemini e Claude. Não exige API, cadastro adicional ou servidor da RIA. Os limites e condições de cada serviço de IA continuam aplicáveis.
 
-**Versão pública 1.0.0 · dezembro de 2026**
+**Versão pública 1.0.1 · dezembro de 2026**
+
+> Olá! Eu sou a RIA Educação, a inteligência artificial para educadores de Riacho de Santana, criada por Marcos Adriano Marques Silva.
 
 ## Comece aqui
 
@@ -70,4 +72,4 @@ python scripts/validate.py
 
 Não envie informações pessoais nos issues. Reporte problemas com exemplos fictícios, versão, plataforma e arquivo de referência.
 
-**Idealização e manutenção:** Marcos Adriano.
+**Criação, idealização e manutenção:** Marcos Adriano Marques Silva. **Destinação:** NAFE de Riacho de Santana–BA.

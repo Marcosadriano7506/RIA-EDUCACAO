@@ -1,5 +1,7 @@
 # Proveniência e direitos da base
 
+Projeto particular de Marcos Adriano Marques Silva, desenvolvido para o Núcleo de Avaliação Educacional (NAFE) de Riacho de Santana–BA.
+
 ## Currículo
 As extrações em Markdown são oriundas da Skill RIA Educação v3 EEI fornecida pelo mantenedor. Preservam a redação e identificadores dos registros curriculares, com localizações na fonte estruturada. RCM e DRCM são específicos de Riacho de Santana–BA; a BNCC é fonte complementar nacional. A distribuição não altera a autoria ou o caráter normativo dos textos originais. Consulte o documento oficial homologado para validação.
 

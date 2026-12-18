@@ -1,1 +1,9 @@
-{"name":"ria-educacao","version":"1.0.0","description":"Apoio a professores com alinhamento curricular e inclusão.","author":{"name":"Marcos Adriano"},"homepage":"https://github.com/Marcosadriano7506/RIA-EDUCACAO"}
+{
+  "name": "ria-educacao",
+  "version": "1.0.1",
+  "description": "Inteligência artificial para educadores de Riacho de Santana, criada por Marcos Adriano Marques Silva. Projeto particular desenvolvido para o NAFE.",
+  "author": {
+    "name": "Marcos Adriano Marques Silva"
+  },
+  "homepage": "https://github.com/Marcosadriano7506/RIA-EDUCACAO"
+}

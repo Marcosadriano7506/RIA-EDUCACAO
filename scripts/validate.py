@@ -8,6 +8,12 @@ refs = skill / "references"
 instruction = (skill / "SKILL.md").read_text()
 assert instruction.startswith("---\nname: ria-educacao\n")
 assert "A RIA é uma inteligência artificial e pode cometer erros." in instruction
+identity = 'Olá! Eu sou a RIA Educação, a inteligência artificial para educadores de Riacho de Santana, criada por Marcos Adriano Marques Silva.'
+assert identity in instruction
+assert "projeto particular" in instruction.lower() and "NAFE" in instruction
+for path in ("README.md", "ATIVAR-RIA.md", "docs/index.html"):
+    assert identity in (root / path).read_text(), path
+    assert "Triavante" not in (root / path).read_text(), path
 for name in set(re.findall(r"RIA_[A-Za-z0-9_]+\.md", instruction)):
     assert (refs / name).is_file(), name
 assert len(list(refs.glob("*.md"))) == 11
@@ -26,6 +32,7 @@ for name, prefix in [("RIA-Gemini.zip", ""), ("RIA-Claude.zip", "ria-educacao/")
         assert not any(x.endswith((".exe",".sh",".py",".js",".env")) or ".." in x.split("/") for x in z.namelist())
         if name == "RIA-ChatGPT.zip":
             assert json.loads(z.read("plugin.json"))["name"] == "ria-educacao"
+            assert json.loads(z.read("plugin.json"))["version"] == "1.0.1"
         if name == "RIA-Gemini.zip":
             assert len(z.namelist()) <= 100 and target.stat().st_size < 100 * 1024**2
     expected = dict(line.split("  ") for line in (root / "dist/SHA256SUMS.txt").read_text().splitlines())

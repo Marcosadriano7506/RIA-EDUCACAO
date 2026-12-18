@@ -1,12 +1,12 @@
 {
   "author": {
-    "name": "Marcos Adriano"
+    "name": "Marcos Adriano Marques Silva"
   },
-  "description": "Assistente pedagógica com currículo municipal, Computação, avaliação formativa e educação inclusiva.",
+  "description": "Inteligência artificial para educadores de Riacho de Santana, criada por Marcos Adriano Marques Silva. Projeto particular desenvolvido para o NAFE.",
   "extensions": {
     "com.openai": {
       "publication": {
-        "release_notes": "Edição pública multiplataforma: núcleo pedagógico, corpus curricular, sínteses técnicas e fontes oficiais. Sem serviços externos."
+        "release_notes": "v1.0.1: identidade e autoria explícitas; projeto particular destinado ao NAFE; apresentação padronizada. Base curricular preservada."
       }
     }
   },
@@ -20,10 +20,10 @@
       "Monte uma atividade inclusiva com alternativa sem internet.",
       "Planeje uma sequência de Computação para o 6º ano."
     ],
-    "developerName": "Marcos Adriano",
+    "developerName": "Marcos Adriano Marques Silva",
     "displayName": "RIA Educação",
     "logo": "./assets/icon.svg",
-    "longDescription": "A RIA Educação auxilia professores e coordenadores na elaboração de planos de aula, sequências didáticas, atividades, avaliação formativa, recomposição de aprendizagens, Computação e educação especial inclusiva. Consulta materiais curriculares de Riacho de Santana–BA e referências nacionais complementares quando pertinentes. O alinhamento curricular depende da recuperação verificável das fontes. As propostas são revisadas por profissionais; a RIA não atribui notas, diagnósticos ou decisões institucionais. Use somente exemplos anonimizados. Não exige serviços externos ou conta adicional.",
+    "longDescription": "Projeto particular de Marcos Adriano Marques Silva, desenvolvido para o Núcleo de Avaliação Educacional (NAFE) de Riacho de Santana–BA. A RIA Educação auxilia professores e coordenadores na elaboração de planos de aula, sequências didáticas, atividades, avaliação formativa, recomposição de aprendizagens, Computação e educação especial inclusiva. Consulta materiais curriculares de Riacho de Santana–BA e referências nacionais complementares quando pertinentes. O alinhamento curricular depende da recuperação verificável das fontes. As propostas são revisadas por profissionais; a RIA não atribui notas, diagnósticos ou decisões institucionais. Use somente exemplos anonimizados. Não exige serviços externos ou conta adicional.",
     "shortDescription": "Apoio pedagógico docente"
   },
   "keywords": [
@@ -41,7 +41,7 @@
   ],
   "name": "ria-educacao",
   "skills": "./skills",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "repository": "https://github.com/Marcosadriano7506/RIA-EDUCACAO",
   "homepage": "https://github.com/Marcosadriano7506/RIA-EDUCACAO"
 }
