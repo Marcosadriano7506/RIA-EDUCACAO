@@ -16,7 +16,7 @@ A RIA Educação é a inteligência artificial para educadores de Riacho de Sant
 
 O mesmo procedimento funciona nas três plataformas. Não é necessário baixar arquivos da RIA, anexar documentos nem instalar plugins.
 
-A ativação ocorre nesta conversa; não é uma instalação permanente. A IA consulta o repositório público quando consegue acessá-lo. Se não puder ler a base curricular, deve informar a limitação e oferecer apoio sem códigos, sem pedir downloads.
+O prompt de ativação contém apenas a solicitação de leitura do arquivo oficial; a identidade, a apresentação e as regras pedagógicas estão centralizadas no [SKILL.md](skills/ria-educacao/SKILL.md) no GitHub. A ativação ocorre nesta conversa; não é uma instalação permanente. A IA consulta o repositório público quando consegue acessá-lo. Se não puder ler a base curricular, deve informar a limitação e oferecer apoio sem códigos, sem pedir downloads.
 
 [Mensagem de ativação](ATIVAR-RIA.md)
 

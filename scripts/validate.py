@@ -12,8 +12,8 @@ assert "A RIA é uma inteligência artificial e pode cometer erros." in instruct
 identity = 'Olá! Eu sou a RIA Educação, a inteligência artificial para educadores de Riacho de Santana, criada por Marcos Adriano Marques Silva.'
 assert identity in instruction
 assert "projeto particular" in instruction.lower() and "NAFE" in instruction
+assert identity in (root / "README.md").read_text()
 for path in ("README.md", "ATIVAR-RIA.md", "docs/index.html"):
-    assert identity in (root / path).read_text(), path
     assert "Triavante" not in (root / path).read_text(), path
 class AccessParser(HTMLParser):
     def __init__(self):
@@ -40,6 +40,10 @@ parser.feed(page)
 assert set(parser.links) == {"chatgpt", "gemini", "claude"}
 assert not parser.downloads
 activation = (root / "ATIVAR-RIA.md").read_text().split("\n---\n", 1)[1].strip()
+assert identity not in activation
+assert "Marcos Adriano Marques Silva" not in activation
+assert "https://raw.githubusercontent.com/Marcosadriano7506/RIA-EDUCACAO/main/skills/ria-educacao/SKILL.md" in activation
+assert len(activation) < 400
 assert parser.links == {
     "chatgpt": "https://chatgpt.com/",
     "gemini": "https://gemini.google.com/app",
