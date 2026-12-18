@@ -159,7 +159,7 @@ dialog button{padding:10px 22px;min-height:44px;background:var(--blue);border-ra
    Keep the mobile rules and readable text intact; never hide document overflow. */
 @media (min-width:1021px), (min-width:721px) and (hover:hover) and (pointer:fine) {
   main{padding-bottom:20px}
-  .art{height:calc(100% + 145px);object-fit:cover;top:-145px}
+  .art{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(1200px,98vw);height:calc(100svh - 150px);object-fit:contain}
   @media (max-height:1050px) {
     header{min-height:68px}
     main{width:min(92%,820px);padding-bottom:17px}
@@ -224,7 +224,7 @@ dialog button{padding:10px 22px;min-height:44px;background:var(--blue);border-ra
     .links a{min-height:40px}
     footer{padding-block:5px}
     .logos{width:151px}
-    .art{height:calc(100% + 100px);top:-100px}
+    .art{height:calc(100svh - 110px)}
   }
   /* At narrower desktop windows, keep the institutional footer on one row. */
   @media (max-width:1020px) {
