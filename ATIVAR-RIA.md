@@ -1,6 +1,6 @@
 # Ative a RIA Educação
 
-Acesse [riaeducacao.pages.dev](https://riaeducacao.pages.dev/) e escolha a inteligência artificial. A RIA é ativada na conversa, sem baixar arquivos nem instalar plugin. Se o campo de mensagem não vier preenchido, cole o comando que o site copiou e envie.
+Acesse [riaeducacao.pages.dev](https://riaeducacao.pages.dev/) e clique em **Copiar prompt**. Em seguida, abra o ChatGPT, Gemini ou Claude pelo botão correspondente, cole o prompt na conversa e envie. Não é necessário baixar arquivos nem instalar plugins.
 
 ---
 

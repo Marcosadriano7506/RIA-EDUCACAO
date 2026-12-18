@@ -10,9 +10,11 @@ A RIA Educação é a inteligência artificial para educadores de Riacho de Sant
 
 ## Comece aqui
 
-Abra a página oficial, escolha **ChatGPT, Gemini ou Claude** e envie o comando de ativação. Não é necessário baixar os arquivos da RIA, anexar documentos nem instalar plugins.
+1. Abra a página oficial e clique em **Copiar prompt**.
+2. Clique no botão da inteligência artificial de sua preferência: **ChatGPT, Gemini ou Claude**.
+3. Cole o prompt na conversa e envie.
 
-O ChatGPT aceita a abertura por link com o comando preenchido; o Claude recebe o comando pelo link (o acesso pode exigir login). No Gemini, o preenchimento externo não é disponibilizado pela plataforma: o site copia a mensagem e abre o chat, bastando colar e enviar. Se o campo estiver vazio em qualquer outra plataforma, cole a mensagem copiada.
+O mesmo procedimento funciona nas três plataformas. Não é necessário baixar arquivos da RIA, anexar documentos nem instalar plugins.
 
 A ativação ocorre nesta conversa; não é uma instalação permanente. A IA consulta o repositório público quando consegue acessá-lo. Se não puder ler a base curricular, deve informar a limitação e oferecer apoio sem códigos, sem pedir downloads.
 
@@ -53,6 +55,7 @@ O repositório é a fonte de instruções e referências. A página de acesso é
 Para mantenedores, os comandos de geração dos artefatos técnicos e validação são:
 ```bash
 python scripts/build.py
+python scripts/build_page.py
 python scripts/validate.py
 ```
 

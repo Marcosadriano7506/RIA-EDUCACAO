@@ -2,7 +2,6 @@
 from pathlib import Path
 import hashlib, json, re, zipfile
 from html.parser import HTMLParser
-from urllib.parse import urlsplit, parse_qs
 
 root = Path(__file__).resolve().parents[1]
 skill = root / "skills" / "ria-educacao"
@@ -21,10 +20,16 @@ class AccessParser(HTMLParser):
         super().__init__()
         self.links = {}
         self.downloads = []
+        self.copy_buttons = 0
+        self.textareas = 0
     def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "button" and a.get("id") == "copy":
+            self.copy_buttons += 1
+        if tag == "textarea":
+            self.textareas += 1
         if tag != "a":
             return
-        a = dict(attrs)
         if "download" in a or ".zip" in a.get("href", "").lower():
             self.downloads.append(a)
         if "data-platform" in a:
@@ -35,11 +40,15 @@ parser.feed(page)
 assert set(parser.links) == {"chatgpt", "gemini", "claude"}
 assert not parser.downloads
 activation = (root / "ATIVAR-RIA.md").read_text().split("\n---\n", 1)[1].strip()
-for name, host in [("chatgpt", "chatgpt.com"), ("claude", "claude.ai")]:
-    link = urlsplit(parser.links[name])
-    assert link.scheme == "https" and link.netloc == host
-    assert parse_qs(link.query)["q"] == [activation]
-assert parser.links["gemini"] == "https://gemini.google.com/app"
+assert parser.links == {
+    "chatgpt": "https://chatgpt.com/",
+    "gemini": "https://gemini.google.com/app",
+    "claude": "https://claude.ai/new",
+}
+assert parser.copy_buttons == 1
+assert parser.textareas == 0
+assert "Copiar prompt" in page
+assert "window.location.assign" not in page
 assert "navigator.clipboard.writeText(promptText)" in page
 assert json.loads(re.search(r"const promptText=(.*?);\n", page).group(1)) == activation
 for name in set(re.findall(r"RIA_[A-Za-z0-9_]+\.md", instruction)):
@@ -65,4 +74,4 @@ for name, prefix in [("RIA-Gemini.zip", ""), ("RIA-Claude.zip", "ria-educacao/")
             assert len(z.namelist()) <= 100 and target.stat().st_size < 100 * 1024**2
     expected = dict(line.split("  ") for line in (root / "dist/SHA256SUMS.txt").read_text().splitlines())
     assert expected[hashlib.sha256(target.read_bytes()).hexdigest()] == name
-print("OK: 6 manifestos JSON, 11 referências, 3 pacotes/CRC/SHA256, registros curriculares, privacidade e três links de ativação sem downloads.")
+print("OK: 6 manifestos JSON, 11 referências, 3 pacotes/CRC/SHA256, registros curriculares, privacidade e cópia do prompt e três links diretos sem downloads.")
