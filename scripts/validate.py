@@ -1,6 +1,8 @@
 """Validate layouts, references, checksums, and preserved curriculum counts."""
 from pathlib import Path
 import hashlib, json, re, zipfile
+from html.parser import HTMLParser
+from urllib.parse import urlsplit, parse_qs
 
 root = Path(__file__).resolve().parents[1]
 skill = root / "skills" / "ria-educacao"
@@ -14,6 +16,32 @@ assert "projeto particular" in instruction.lower() and "NAFE" in instruction
 for path in ("README.md", "ATIVAR-RIA.md", "docs/index.html"):
     assert identity in (root / path).read_text(), path
     assert "Triavante" not in (root / path).read_text(), path
+class AccessParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links = {}
+        self.downloads = []
+    def handle_starttag(self, tag, attrs):
+        if tag != "a":
+            return
+        a = dict(attrs)
+        if "download" in a or ".zip" in a.get("href", "").lower():
+            self.downloads.append(a)
+        if "data-platform" in a:
+            self.links[a["data-platform"]] = a["href"]
+page = (root / "docs/index.html").read_text()
+parser = AccessParser()
+parser.feed(page)
+assert set(parser.links) == {"chatgpt", "gemini", "claude"}
+assert not parser.downloads
+activation = (root / "ATIVAR-RIA.md").read_text().split("\n---\n", 1)[1].strip()
+for name, host in [("chatgpt", "chatgpt.com"), ("claude", "claude.ai")]:
+    link = urlsplit(parser.links[name])
+    assert link.scheme == "https" and link.netloc == host
+    assert parse_qs(link.query)["q"] == [activation]
+assert parser.links["gemini"] == "https://gemini.google.com/app"
+assert "navigator.clipboard.writeText(promptText)" in page
+assert json.loads(re.search(r"const promptText=(.*?);\n", page).group(1)) == activation
 for name in set(re.findall(r"RIA_[A-Za-z0-9_]+\.md", instruction)):
     assert (refs / name).is_file(), name
 assert len(list(refs.glob("*.md"))) == 11
@@ -32,9 +60,9 @@ for name, prefix in [("RIA-Gemini.zip", ""), ("RIA-Claude.zip", "ria-educacao/")
         assert not any(x.endswith((".exe",".sh",".py",".js",".env")) or ".." in x.split("/") for x in z.namelist())
         if name == "RIA-ChatGPT.zip":
             assert json.loads(z.read("plugin.json"))["name"] == "ria-educacao"
-            assert json.loads(z.read("plugin.json"))["version"] == "1.0.1"
+            assert json.loads(z.read("plugin.json"))["version"] == "1.0.2"
         if name == "RIA-Gemini.zip":
             assert len(z.namelist()) <= 100 and target.stat().st_size < 100 * 1024**2
     expected = dict(line.split("  ") for line in (root / "dist/SHA256SUMS.txt").read_text().splitlines())
     assert expected[hashlib.sha256(target.read_bytes()).hexdigest()] == name
-print("OK: 6 manifestos JSON, 11 referências, 3 pacotes/CRC/SHA256, registros curriculares e instruções de privacidade.")
+print("OK: 6 manifestos JSON, 11 referências, 3 pacotes/CRC/SHA256, registros curriculares, privacidade e três links de ativação sem downloads.")

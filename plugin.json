@@ -22,7 +22,7 @@
         "shortDescription": "Apoio pedagógico docente"
       },
       "publication": {
-        "release_notes": "v1.0.1: identidade e autoria explícitas; projeto particular destinado ao NAFE; apresentação padronizada. Base curricular preservada."
+        "release_notes": "v1.0.2: acesso direto por chat sem downloads; consulta ao repositório público e tratamento transparente de limitações."
       }
     }
   },
@@ -40,7 +40,7 @@
     "avaliação formativa"
   ],
   "name": "ria-educacao",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "repository": "https://github.com/Marcosadriano7506/RIA-EDUCACAO",
   "homepage": "https://github.com/Marcosadriano7506/RIA-EDUCACAO"
 }

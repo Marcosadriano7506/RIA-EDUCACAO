@@ -2,24 +2,21 @@
 
 A RIA Educação é a inteligência artificial para educadores de Riacho de Santana, criada por **Marcos Adriano Marques Silva**. Projeto particular de Marcos Adriano Marques Silva, desenvolvido para o Núcleo de Avaliação Educacional (NAFE) de Riacho de Santana–BA. Gratuita e sem cobrança própria, para uso no ChatGPT, Gemini e Claude. Não exige API, cadastro adicional ou servidor da RIA. Os limites e condições de cada serviço de IA continuam aplicáveis.
 
-**Versão pública 1.0.1 · dezembro de 2026**
+**Versão pública 1.0.2 · dezembro de 2026**
 
 > Olá! Eu sou a RIA Educação, a inteligência artificial para educadores de Riacho de Santana, criada por Marcos Adriano Marques Silva.
 
-**Página oficial de acesso e instalação:** [riaeducacao.pages.dev](https://riaeducacao.pages.dev/)
+**Página oficial de acesso:** [riaeducacao.pages.dev](https://riaeducacao.pages.dev/)
 
 ## Comece aqui
 
-| Plataforma | Instalação | Arquivo |
-| --- | --- | --- |
-| Gemini (web) | Skills → Criar → Upload → revisar → Criar | [Baixar RIA-Gemini.zip](https://github.com/Marcosadriano7506/RIA-EDUCACAO/raw/main/dist/RIA-Gemini.zip) |
-| Claude (web) | Plugins → Add → Upload plugin; ou Personalizar → Habilidades → upload | [Baixar RIA-Claude.zip](https://github.com/Marcosadriano7506/RIA-EDUCACAO/raw/main/dist/RIA-Claude.zip) |
-| ChatGPT (web) | Plugins → Adicionar arquivo ZIP, **se a opção aparecer na sua conta** | [Baixar RIA-ChatGPT.zip](https://github.com/Marcosadriano7506/RIA-EDUCACAO/raw/main/dist/RIA-ChatGPT.zip) |
-| Qualquer chat | Copie a mensagem de ativação e cole em uma conversa nova. Se não puder ler o GitHub, anexe a instrução e as referências necessárias. | [Copiar comando](ATIVAR-RIA.md) |
+Abra a página oficial, escolha **ChatGPT, Gemini ou Claude** e envie o comando de ativação. Não é necessário baixar os arquivos da RIA, anexar documentos nem instalar plugins.
 
-O Gemini e o Claude oferecem importação de Skills para contas pessoais elegíveis, inclusive gratuitas. A disponibilidade do upload de plugins do ChatGPT varia; o ZIP não torna o plugin automaticamente listado no diretório público nem garante instalação em todo plano. O comando de ativação **não é um instalador universal**. Confira se a IA conseguiu acessar a base quando pedir habilidades curriculares.
+O ChatGPT aceita a abertura por link com o comando preenchido; o Claude recebe o comando pelo link (o acesso pode exigir login). No Gemini, o preenchimento externo não é disponibilizado pela plataforma: o site copia a mensagem e abre o chat, bastando colar e enviar. Se o campo estiver vazio em qualquer outra plataforma, cole a mensagem copiada.
 
-**Links de acesso:** [ChatGPT](https://chatgpt.com/) · [Gemini](https://gemini.google.com/) · [Claude](https://claude.ai/).
+A ativação ocorre nesta conversa; não é uma instalação permanente. A IA consulta o repositório público quando consegue acessá-lo. Se não puder ler a base curricular, deve informar a limitação e oferecer apoio sem códigos, sem pedir downloads.
+
+[Mensagem de ativação](ATIVAR-RIA.md)
 
 ## O que a RIA faz
 
@@ -29,22 +26,9 @@ O Gemini e o Claude oferecem importação de Skills para contas pessoais elegív
 - Educação especial inclusiva, acessibilidade, AEE, estudo de caso, minutas de PAEE/PEI e alternativas sem internet.
 - Orientações para uso crítico, responsável e transparente de IA.
 
-## Instalação para usuários avançados
+## Distribuição técnica
 
-**Gemini CLI** (é necessário instalar o CLI e Git):
-```bash
-gemini extensions install https://github.com/Marcosadriano7506/RIA-EDUCACAO
-```
-Reinicie a sessão do CLI; use `/extensions list` e `/skills list` para verificar.
-
-**Claude Code** (dentro da sessão):
-```text
-/plugin marketplace add Marcosadriano7506/RIA-EDUCACAO
-/plugin install ria-educacao@ria-educacao-marketplace
-```
-Recarregue plugins quando orientado pelo cliente. Estes comandos destinam-se ao Claude Code, não ao chat comum na web.
-
-**ChatGPT/Codex em ambiente elegível:** clone o repositório, abra o projeto no app desktop, consulte o marketplace local “RIA Educação”. Administradores de workspace podem usar Import marketplace com a URL deste repositório quando disponível. Para contas pessoais compatíveis, prefira o ZIP.
+A página é a forma recomendada para educadores. Os manifestos e pacotes mantidos no repositório destinam-se à compatibilidade técnica e não são necessários para utilizar a RIA pela página.
 
 ## Base pedagógica e fontes
 
@@ -64,9 +48,9 @@ A RIA é uma inteligência artificial e pode cometer erros. A conferência e o u
 
 ## Atualização e contribuição
 
-O repositório é a fonte de distribuição. Downloads e importações são cópias: uma atualização do GitHub não atualiza automaticamente todos os chats/importações. Baixe e importe a nova versão quando necessário.
+O repositório é a fonte de instruções e referências. A página de acesso é publicada no Cloudflare Pages; novas conversas consultam a versão pública disponível, conforme os recursos da plataforma.
 
-Para gerar os três pacotes e conferir a estrutura localmente, use Python 3:
+Para mantenedores, os comandos de geração dos artefatos técnicos e validação são:
 ```bash
 python scripts/build.py
 python scripts/validate.py
